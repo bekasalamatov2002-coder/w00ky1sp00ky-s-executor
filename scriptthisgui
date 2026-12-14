@@ -1,0 +1,111 @@
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "W00kyExecutorGui"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+local frame = Instance.new("Frame")
+frame.Name = "MainFrame"
+frame.Size = UDim2.new(0, 403, 0, 221)
+frame.Position = UDim2.new(0.5, -201, 0.5, -110)
+frame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+frame.Active = true
+frame.Draggable = true
+frame.Parent = screenGui
+
+local frameStroke = Instance.new("UIStroke")
+frameStroke.Thickness = 3
+frameStroke.Color = Color3.fromRGB(222, 200, 170)
+frameStroke.Parent = frame
+
+local title = Instance.new("TextLabel")
+title.Name = "Title"
+title.Size = UDim2.new(1, -12, 0, 28)
+title.Position = UDim2.new(0, 6, 0, 5)
+title.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+title.Text = "w00ky1sp00ky's executor first"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 16
+title.Parent = frame
+
+local titleStroke = Instance.new("UIStroke")
+titleStroke.Thickness = 3
+titleStroke.Color = Color3.fromRGB(222, 200, 170)
+titleStroke.Parent = title
+
+local editorScroll = Instance.new("ScrollingFrame")
+editorScroll.Name = "EditorScroll"
+editorScroll.Position = UDim2.new(0, 8, 0, 39)
+editorScroll.Size = UDim2.new(1, -16, 0, 133)
+editorScroll.BackgroundColor3 = Color3.fromRGB(105, 105, 105)
+editorScroll.BorderSizePixel = 0
+editorScroll.ScrollBarThickness = 6
+editorScroll.CanvasSize = UDim2.new(0, 0, 0, 133)
+editorScroll.Parent = frame
+
+local textBox = Instance.new("TextBox")
+textBox.Name = "ScriptBox"
+textBox.Position = UDim2.new(0, 5, 0, 4)
+textBox.Size = UDim2.new(1, -10, 0, 133)
+textBox.BackgroundTransparency = 1
+textBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+textBox.PlaceholderColor3 = Color3.fromRGB(210, 210, 210)
+textBox.PlaceholderText = '-- print("i really join w00ky1sp00ky\'s team")'
+textBox.Text = ""
+textBox.ClearTextOnFocus = false
+textBox.MultiLine = true
+textBox.TextWrapped = false
+textBox.TextXAlignment = Enum.TextXAlignment.Left
+textBox.TextYAlignment = Enum.TextYAlignment.Top
+textBox.Font = Enum.Font.Code
+textBox.TextSize = 14
+textBox.Parent = editorScroll
+
+local function updateEditorSize()
+    local height = math.max(133, textBox.TextBounds.Y + 12)
+    textBox.Size = UDim2.new(1, -10, 0, height)
+    editorScroll.CanvasSize = UDim2.new(0, 0, 0, height + 8)
+end
+
+textBox:GetPropertyChangedSignal("Text"):Connect(updateEditorSize)
+textBox:GetPropertyChangedSignal("TextBounds"):Connect(updateEditorSize)
+
+local executeButton = Instance.new("TextButton")
+executeButton.Name = "ExecuteButton"
+executeButton.Size = UDim2.new(0, 185, 0, 32)
+executeButton.Position = UDim2.new(0, 8, 1, -40)
+executeButton.BackgroundColor3 = Color3.fromRGB(75, 75, 75)
+executeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+executeButton.Text = "Execute"
+executeButton.Font = Enum.Font.GothamBold
+executeButton.TextSize = 14
+executeButton.Parent = frame
+
+local clearButton = Instance.new("TextButton")
+clearButton.Name = "ClearButton"
+clearButton.Size = UDim2.new(0, 185, 0, 32)
+clearButton.Position = UDim2.new(1, -193, 1, -40)
+clearButton.BackgroundColor3 = Color3.fromRGB(75, 75, 75)
+clearButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+clearButton.Text = "Clear"
+clearButton.Font = Enum.Font.GothamBold
+clearButton.TextSize = 14
+clearButton.Parent = frame
+
+clearButton.MouseButton1Click:Connect(function()
+    textBox.Text = ""
+    editorScroll.CanvasPosition = Vector2.new(0, 0)
+end)
+
+executeButton.MouseButton1Click:Connect(function()
+    local func, err = loadstring(textBox.Text)
+    if func then
+    func()
+    end
+end)
